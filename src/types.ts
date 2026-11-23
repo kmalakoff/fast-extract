@@ -32,6 +32,7 @@ export interface Progress {
 }
 
 export type Options = {
+  dest?: string;
   basename?: string;
   filename?: string;
   size?: number;

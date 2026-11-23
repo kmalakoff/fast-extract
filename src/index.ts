@@ -15,10 +15,21 @@ export default function fastExtract(src: Source, options: Options, callback: Cal
 export default function fastExtract(src: Source, dest: string, options: Options, callback: Callback): void;
 
 export default function fastExtract(src: Source, dest: string | Options | Callback, options?: Options | Callback | string, callback?: Callback): void | Promise<void> {
-  callback = typeof options === 'function' ? options : callback;
-  options = typeof options === 'function' ? (dest as Options) || {} : typeof options === 'string' ? { type: options } : ((options || {}) as Options);
-  options = typeof dest === 'string' ? options : { ...options, type: dest as string };
+  if (typeof options === 'function') {
+    callback = options;
+    options = undefined;
+  }
 
-  if (typeof callback === 'function') return worker(src, dest as string, options, callback);
-  return new Promise((resolve, reject) => worker(src, dest as string, options, (err?: Error | null) => (err ? reject(err) : resolve())));
+  let resolvedDest: string;
+  let resolvedOptions: Options;
+  if (typeof dest === 'string') {
+    resolvedDest = dest;
+    resolvedOptions = typeof options === 'string' ? { type: options } : ((options || {}) as Options);
+  } else {
+    resolvedOptions = dest && typeof dest === 'object' ? dest : {};
+    resolvedDest = resolvedOptions.dest as string;
+  }
+
+  if (typeof callback === 'function') return worker(src, resolvedDest, resolvedOptions, callback);
+  return new Promise((resolve, reject) => worker(src, resolvedDest, resolvedOptions, (err?: Error | null) => (err ? reject(err) : resolve())));
 }
