@@ -280,9 +280,7 @@ function createArchiveTestSuite(archiveType: ArchiveType): void {
   const nativeExtractDir = path.join(TMP_DIR, `native-${archiveType}`);
   const fastExtractDir = path.join(TMP_DIR, `fast-extract-${archiveType}`);
 
-  describe(`Comparison - ${archiveType}`, function () {
-    this.timeout(300000); // Allow time for download and extraction
-
+  describe(`Comparison - ${archiveType}`, () => {
     let toolAvailable = false;
     let nativeTool: NativeTool | null = null;
 

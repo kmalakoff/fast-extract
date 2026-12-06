@@ -1,4 +1,4 @@
 {
   "upgrade": true,
-  "reject": ["signal-exit", "unbzip2-stream", "content-disposition"]
+  "reject": ["signal-exit", "unbzip2-stream", "content-disposition", "@types/content-disposition"]
 }
