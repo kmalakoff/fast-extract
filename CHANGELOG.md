@@ -2,6 +2,16 @@
 
 All notable changes to fast-extract are documented here.
 
+## [1.14.15] - 2026-12-28
+
+### Fixed
+
+- Extracting a zip whose deflate entry uses a data descriptor and whose data contains a literal `PK` signature (for example a zip nested inside a zip) no longer fails with `Truncated archive: unexpected end of file data`. Requires zip-iterator ^3.3.5 (fast-extract#83).
+
+### Changed
+
+- Requires extract-base-iterator 3.5.2 or later, which rejects archive entries whose path or link target would leave the destination folder.
+
 ## [1.14.13] - 2026-11-23
 
 ### Fixed
