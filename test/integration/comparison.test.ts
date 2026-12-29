@@ -5,7 +5,7 @@
  * the extracted results between system tools and fast-extract to verify they
  * produce identical output.
  *
- * Tests are skipped if the required native tool is not available.
+ * A required native tool that is missing fails the run, naming it.
  */
 
 import { exec as execCallback, execFile } from 'child_process';
@@ -39,7 +39,6 @@ type TestConfig = {
   extractedName: string;
   nativeCmd?: (cachePath: string, tmpDir: string, sevenZipCmd?: string) => string;
   nativeExtract?: (cachePath: string, tmpDir: string, callback: (err?: Error | null) => void) => void;
-  checkCmd: string;
   strip: number;
 };
 
@@ -66,7 +65,6 @@ const TEST_CONFIGS: Record<ArchiveType, TestConfig> = {
     sha256: '6159227e0af7d7c3c6bb2fa900452b04a6cb8841a702a79acc613209d70b04d0',
     extractedName: 'node-v24.12.0-linux-x64',
     nativeCmd: (cachePath: string, tmpDir: string) => `cd "${tmpDir}" && tar -xzf "${cachePath}"`,
-    checkCmd: 'which tar',
     strip: 1,
   },
   // Use the Node.js headers tar.xz (~585KB, no POSIX symlinks) so the same real-world
@@ -78,7 +76,6 @@ const TEST_CONFIGS: Record<ArchiveType, TestConfig> = {
     extractedName: 'node-v24.12.0',
     nativeCmd: isWindows ? undefined : (cachePath: string, tmpDir: string) => `cd "${tmpDir}" && tar -xJf "${cachePath}"`,
     nativeExtract: isWindows ? nativeExtractTarXzWindows : undefined,
-    checkCmd: isWindows ? 'where 7z' : 'which tar && which xz',
     strip: 1,
   },
   zip: {
@@ -87,7 +84,6 @@ const TEST_CONFIGS: Record<ArchiveType, TestConfig> = {
     sha256: 'b05e7e066f813d35ad3cd9c24eedaee074c012ac7e00071297608fdd2e948ae3',
     extractedName: 'node-v24.12.0-win-arm64',
     nativeCmd: (cachePath: string, tmpDir: string) => `cd "${tmpDir}" && unzip -q "${cachePath}"`,
-    checkCmd: 'which unzip',
     strip: 1,
   },
   '7z': {
@@ -96,7 +92,6 @@ const TEST_CONFIGS: Record<ArchiveType, TestConfig> = {
     sha256: '52f6d601c145f886434ed42533626571b388d3ad8d98dad16c310bc09a7ed86e',
     extractedName: 'node-v24.12.0-win-arm64',
     nativeCmd: (cachePath: string, tmpDir: string, sevenZipCmd?: string) => `cd "${tmpDir}" && ${sevenZipCmd || '7z'} x -y "${cachePath}"`,
-    checkCmd: 'which 7zz || which 7z',
     strip: 1,
   },
 };
@@ -126,26 +121,17 @@ interface FileStats {
 }
 
 /**
- * Check if a native tool is available
- */
-function checkToolAvailable(checkCmd: string, callback: (available: boolean) => void): void {
-  execCallback(checkCmd, (err) => {
-    callback(!err);
-  });
-}
-
-/**
  * Find the first available native 7z tool, returning its command and known default dir mode.
  */
-function findNative7z(callback: (tool: NativeTool | null) => void): void {
+function findNative7z(callback: (err: Error | null, tool?: NativeTool) => void): void {
   let i = 0;
   function tryNext(): void {
     if (i >= NATIVE_7Z_TOOLS.length) {
-      callback(null);
+      callback(new Error(`Required program not found: ${NATIVE_7Z_TOOLS.map((tool) => tool.command).join(' or ')}`));
       return;
     }
     const tool = NATIVE_7Z_TOOLS[i++];
-    execCallback(`which ${tool.command}`, (err) => (err ? tryNext() : callback(tool)));
+    execCallback(`${isWindows ? 'where' : 'which'} ${tool.command}`, (err) => (err ? tryNext() : callback(null, tool)));
   }
   tryNext();
 }
@@ -281,33 +267,18 @@ function createArchiveTestSuite(archiveType: ArchiveType): void {
   const fastExtractDir = path.join(TMP_DIR, `fast-extract-${archiveType}`);
 
   describe(`Comparison - ${archiveType}`, () => {
-    let toolAvailable = false;
     let nativeTool: NativeTool | null = null;
 
     before((done) => {
       // For 7z, find the specific command available (7zz or 7z) and its default dir mode
       if (archiveType === '7z') {
-        findNative7z((tool) => {
-          nativeTool = tool;
-          toolAvailable = tool !== null;
-          if (!toolAvailable) {
-            console.log(`    Skipping ${archiveType} tests - native 7zz/7z not available`);
-            done();
-            return;
-          }
+        findNative7z((err, tool) => {
+          if (err) return done(err);
+          nativeTool = tool as NativeTool;
           proceedWithSetup();
         });
       } else {
-        // Check if native tool is available
-        checkToolAvailable(config.checkCmd, (available) => {
-          toolAvailable = available;
-          if (!available) {
-            console.log(`    Skipping ${archiveType} tests - native tool not available`);
-            done();
-            return;
-          }
-          proceedWithSetup();
-        });
+        proceedWithSetup();
       }
 
       function proceedWithSetup(): void {
@@ -368,12 +339,7 @@ function createArchiveTestSuite(archiveType: ArchiveType): void {
       }
     });
 
-    it('should produce identical extraction results', function (done) {
-      if (!toolAvailable) {
-        this.skip();
-        return;
-      }
-
+    it('should produce identical extraction results', (done) => {
       // Pass the native tool's default dir mode for 7z so the comparison can accept
       // the known difference between that tool's Windows-archive default and fast-extract's 0o755.
       const nativeDirMode = nativeTool?.defaultDirMode;

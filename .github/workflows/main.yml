@@ -18,6 +18,9 @@ jobs:
           node-version: 26
       - run: git config --global user.name "Github Actions"
       - run: git config --global user.email "actions@users.noreply.github.com"
+      - name: Install unzip
+        if: runner.os == 'Windows'
+        run: choco install unzip --yes --no-progress
       - run: npm ci
       - run: npm run prepublishOnly
       - run: npm run test

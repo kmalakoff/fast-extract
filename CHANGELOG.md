@@ -2,6 +2,12 @@
 
 All notable changes to fast-extract are documented here.
 
+## [1.14.17] - 2026-12-29
+
+### Fixed
+
+- On Node 0.8, a process that loads fast-extract now exits; a progress timer kept it alive.
+
 ## [1.14.16] - 2026-12-29
 
 ### Fixed
