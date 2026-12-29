@@ -62,7 +62,7 @@
   },
   "dependencies": {
     "7z-iterator": "^2.2.6",
-    "call-once-fn": "1.1.13",
+    "call-once-fn": "1.1.14",
     "content-disposition": "1.0.0",
     "extract-base-iterator": "^3.5.2",
     "fs-remove-compat": "^1.0.0",
