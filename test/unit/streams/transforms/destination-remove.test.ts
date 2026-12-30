@@ -4,7 +4,7 @@ import fs from 'fs';
 import { safeRm } from 'fs-remove-compat';
 import mkdirp from 'mkdirp-classic';
 import path from 'path';
-import DestinationRemove from '../../../../src/streams/transforms/DestinationRemove.ts';
+import DestinationRemove from '../../../../src/streams/transforms/destination-remove.ts';
 import { TMP_DIR } from '../../../lib/constants.ts';
 
 describe('DestinationRemove', () => {

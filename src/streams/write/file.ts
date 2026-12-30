@@ -7,8 +7,8 @@ import Queue from 'queue-cb';
 import type { Writable } from 'stream';
 import tempSuffix from 'temp-suffix';
 import writer from '../../compat/flush-write-stream.ts';
-import exitCleanup from '../../exitCleanup.ts';
-import writeTruncateFile from '../../writeTruncateFile.ts';
+import exitCleanup from '../../exit-cleanup.ts';
+import writeTruncateFile from '../../write-truncate-file.ts';
 
 export default function createFilePipeline(dest: string, _options: object): Writable {
   const tempDest = tempSuffix(dest);

@@ -7,12 +7,12 @@ import ZipIterator from 'zip-iterator';
 import zlib from 'zlib';
 
 import extname from './extname.ts';
-import statsBasename from './sourceStats/basename.ts';
+import statsBasename from './source-stats/basename.ts';
 import createFilePipeline from './streams/pipelines/file.ts';
-import DestinationExists from './streams/transforms/DestinationExists.ts';
-import DestinationRemove from './streams/transforms/DestinationRemove.ts';
-import EntryProgressTransform from './streams/transforms/EntryProgress.ts';
-import createIteratorTransform from './streams/transforms/IteratorTransform.ts';
+import DestinationExists from './streams/transforms/destination-exists.ts';
+import DestinationRemove from './streams/transforms/destination-remove.ts';
+import EntryProgressTransform from './streams/transforms/entry-progress.ts';
+import createIteratorTransform from './streams/transforms/iterator-transform.ts';
 import createWriteEntriesStream from './streams/write/entries.ts';
 
 import type { OptionsInternal, Pipeline, Source } from './types.ts';

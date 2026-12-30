@@ -1,7 +1,7 @@
 import type { CallFn } from 'call-once-fn';
 import fs from 'graceful-fs';
 import oo from 'on-one';
-import createWriteStream from './createWriteStream.ts';
+import createWriteStream from './create-write-stream.ts';
 import type { Callback, Options, OptionsInternal, Source } from './types.ts';
 
 export default function extract(source: Source, dest: string, options_: Options, callback: Callback): void {

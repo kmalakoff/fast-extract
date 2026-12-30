@@ -1,8 +1,8 @@
 import path from 'path';
 
-import statsBasename from '../../sourceStats/basename.ts';
+import statsBasename from '../../source-stats/basename.ts';
 import type { OptionsInternal, Pipeline, Source } from '../../types.ts';
-import DataProgressTransform from '../transforms/DataProgress.ts';
+import DataProgressTransform from '../transforms/data-progress.ts';
 import createWriteStream from '../write/file.ts';
 
 export default function createFilePipeline(dest: string, streams: Pipeline, options: OptionsInternal): Pipeline {

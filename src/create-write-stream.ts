@@ -2,8 +2,8 @@ import type { CallFn } from 'call-once-fn';
 import callOnce from 'call-once-fn';
 import oo from 'on-one';
 import writer from './compat/flush-write-stream.ts';
-import createPipeline from './createPipeline.ts';
-import exitCleanup from './exitCleanup.ts';
+import createPipeline from './create-pipeline.ts';
+import exitCleanup from './exit-cleanup.ts';
 
 import type { Options, OptionsInternal } from './types.ts';
 

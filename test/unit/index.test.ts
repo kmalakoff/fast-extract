@@ -7,7 +7,7 @@ import Pinkie from 'pinkie-promise';
 import fastExtract from '../../src/index.ts';
 import { CONTENTS, TARGET, TMP_DIR } from '../lib/constants.ts';
 import { DATA_DIR, getFixture } from '../lib/fixtures.ts';
-import getStats, { type Stats } from '../lib/getStats.ts';
+import getStats, { type Stats } from '../lib/get-stats.ts';
 
 function verifyArchive(root: string, fixtureName: string, callback: (err?: Error | null) => void): void {
   const { expected } = getFixture(fixtureName);

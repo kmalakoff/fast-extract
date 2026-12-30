@@ -7,7 +7,7 @@ import mkdirp from 'mkdirp-classic';
 import path from 'path';
 import { CONTENTS, TARGET, TMP_DIR } from '../lib/constants.ts';
 import { DATA_DIR, getFixture } from '../lib/fixtures.ts';
-import getStats from '../lib/getStats.ts';
+import getStats from '../lib/get-stats.ts';
 
 const EXTRACT_TYPES = ['tar', 'tar.bz2', 'tar.gz', 'tgz', 'js.gz', 'js', 'zip', '7z', 'tar.xz'];
 
@@ -28,7 +28,7 @@ function verifyExtraction(type: string, callback: (err?: Error | null) => void) 
       TARGET,
       (err, statsOpt) => {
         if (err) return callback(err);
-        const stats = statsOpt as import('../lib/getStats.ts').Stats;
+        const stats = statsOpt as import('../lib/get-stats.ts').Stats;
         assert.equal(stats.dirs, expected.dirs, `expected ${expected.dirs} dirs, got ${stats.dirs}`);
         assert.equal(stats.files, expected.files, `expected ${expected.files} files, got ${stats.files}`);
         assert.equal(stats.links, expected.links, `expected ${expected.links} links, got ${stats.links}`);
@@ -56,7 +56,7 @@ function verifyArchiveNoStrip(type: string, callback: (err?: Error | null) => vo
     dataPath,
     (err, statsOpt) => {
       if (err) return callback(err);
-      const stats = statsOpt as import('../lib/getStats.ts').Stats;
+      const stats = statsOpt as import('../lib/get-stats.ts').Stats;
       assert.equal(stats.dirs, expected.dirs, `expected ${expected.dirs} dirs, got ${stats.dirs}`);
       assert.equal(stats.files, expected.files, `expected ${expected.files} files, got ${stats.files}`);
       assert.equal(stats.links, expected.links, `expected ${expected.links} links, got ${stats.links}`);

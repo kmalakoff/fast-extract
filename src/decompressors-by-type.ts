@@ -4,7 +4,7 @@ import zlib from 'zlib';
 
 // lzma-native module compatiblity starts at Node 6
 const major = +process.versions.node.split('.')[0];
-const lzmaNative = major >= 10 ? require('./optionalRequire.mjs')('lzma-native') : null;
+const lzmaNative = major >= 10 ? require('./optional-require.mjs')('lzma-native') : null;
 
 export default function decompressorsByType(type: string): Transform[] {
   const parts = type.split('.').reverse();

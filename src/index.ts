@@ -1,7 +1,7 @@
 import type { Callback, Options, Source } from './types.ts';
 import worker from './worker.ts';
 
-export { default as createWriteStream } from './createWriteStream.ts';
+export { default as createWriteStream } from './create-write-stream.ts';
 export * from './types.ts';
 
 export default function fastExtract(src: Source, dest: string): Promise<void>;

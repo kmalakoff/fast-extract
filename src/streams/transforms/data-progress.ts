@@ -1,6 +1,6 @@
 import type { Transform } from 'stream';
 import progressStream from '../../lib/progress-stream.ts';
-import statsSize from '../../sourceStats/size.ts';
+import statsSize from '../../source-stats/size.ts';
 import type { OptionsInternal, Progress, Source } from '../../types.ts';
 
 export default function DataProgressTransform(options: OptionsInternal): Transform {
